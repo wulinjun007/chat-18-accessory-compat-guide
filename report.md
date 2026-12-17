@@ -175,7 +175,7 @@
 | t3 Top 3 实测 | EDID 实测通过 / hwdata 实测通过 / usb_c_cable_tester 实测受限 | trials/t3_edid_result.json、trials/t3_hwdata_result.json |
 | t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0 | 通过 | trials/t5_result.json |
 | t5 页面检查（线上）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0 | 通过 | trials/t5_live_result.json |
-| curl HEAD 全部文件 | 54/56 返回 200 | trials/head_check.txt |
+| curl HEAD 全部文件 | 56/56 返回 200 | trials/head_check.txt |
 
 ## 需要你本人确认
 
