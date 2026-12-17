@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数码配件兼容性检查 · 充电、数据、视频、无线充的瓶颈在哪</title>
+<meta name="description" content="填充电器、线、设备的参数，查出整条链路里最弱的一环；附显示器 EDID 解码、带来源的兼容规则库和本机配件清单。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">跳到检查器</a>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <div class="model">说明书 No.18 · ACCESSORY COMPATIBILITY</div>
+      <h1>数码配件兼容性检查</h1>
+      <p class="lead">同样是 USB-C 口，有的线只能 60W、只有 480 Mbit/s、不能接显示器。这一页把常见的「插得上但不好用」拆成几条有出处的规则，填参数就能看到瓶颈在哪一环。</p>
+    </div>
+    <div class="parts" aria-label="本页内容"><b>零件清单</b><ol><li>链路检查（4 种）</li><li>EDID 解码</li><li>规则库 13 条</li><li>我的配件清单</li></ol></div>
+  </div>
+  <nav class="toc" aria-label="目录"><a href="#tool">检查器</a><a href="#edid-h">EDID</a><a href="#rules-h">规则库</a><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+</header>
+<main>
+<section class="honest" aria-labelledby="honest-h">
+  <h2 id="honest-h">原始需求丢了，这一页按标题做</h2>
+  <p>对话 18 在 Grok 里只剩最后一条很短的回复（「Word 文档已生成」之类），用户最初写了什么需求已经看不到，那份 Word 文档也拿不到。这一页只按对话标题「资产50｜数码配件兼容性数据库与选购指南」来做。</p>
+  <p>所以这里没有任何具体商品的型号、价格或销量。规则来自公开的规格资料（每条都附来源），你自己的配件参数由你填。</p>
+</section>
+{{TOOL}}
+<section class="gallery" aria-label="插图">
+  <figure><img data-img="hero" alt="插图：黑白线稿的装配说明，笔记本、充电器和线分步骤连接（AI 生成）" width="960" height="540"><figcaption>插图 A　线稿说明书（<span class="ai">AI 生成</span>；图里的勾和叉是装饰，不对应任何检查结果）</figcaption></figure>
+  <figure><img data-img="exploded" alt="插图：充电器和线的爆炸图线稿（AI 生成）" width="960" height="720"><figcaption>插图 B　爆炸图（<span class="ai">AI 生成</span>；插头画成了圆脚，不代表国内插头规格）</figcaption></figure>
+  <figure><img data-img="desk" alt="插图：桌面上的电脑、显示器和配件线稿（AI 生成）" width="960" height="720"><figcaption>插图 C　桌面连接（<span class="ai">AI 生成</span>）</figcaption></figure>
+</section>
+<article class="doc">
+{{BODY}}
+</article>
+</main>
+<footer class="foot"><p>代码 MIT 许可。规则来源见规则库；EDID 示例来自 linuxhw/EDID（CC-BY-4.0，序列号已改写）。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-18-accessory-compat-guide">GitHub</a></p></footer>
+<script src="assets/img-data.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+<script src="data/edid-demo.js"></script>
+<script src="lib/compat-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

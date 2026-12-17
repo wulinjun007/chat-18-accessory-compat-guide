@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数码配件兼容性检查 · 充电、数据、视频、无线充的瓶颈在哪</title>
+<meta name="description" content="填充电器、线、设备的参数，查出整条链路里最弱的一环；附显示器 EDID 解码、带来源的兼容规则库和本机配件清单。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">跳到检查器</a>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <div class="model">说明书 No.18 · ACCESSORY COMPATIBILITY</div>
+      <h1>数码配件兼容性检查</h1>
+      <p class="lead">同样是 USB-C 口，有的线只能 60W、只有 480 Mbit/s、不能接显示器。这一页把常见的「插得上但不好用」拆成几条有出处的规则，填参数就能看到瓶颈在哪一环。</p>
+    </div>
+    <div class="parts" aria-label="本页内容"><b>零件清单</b><ol><li>链路检查（4 种）</li><li>EDID 解码</li><li>规则库 13 条</li><li>我的配件清单</li></ol></div>
+  </div>
+  <nav class="toc" aria-label="目录"><a href="#tool">检查器</a><a href="#edid-h">EDID</a><a href="#rules-h">规则库</a><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+</header>
+<main>
+<section class="honest" aria-labelledby="honest-h">
+  <h2 id="honest-h">原始需求丢了，这一页按标题做</h2>
+  <p>对话 18 在 Grok 里只剩最后一条很短的回复（「Word 文档已生成」之类），用户最初写了什么需求已经看不到，那份 Word 文档也拿不到。这一页只按对话标题「资产50｜数码配件兼容性数据库与选购指南」来做。</p>
+  <p>所以这里没有任何具体商品的型号、价格或销量。规则来自公开的规格资料（每条都附来源），你自己的配件参数由你填。</p>
+</section>
+<section id="tool" class="tool" aria-labelledby="tool-h">
+  <h2 id="tool-h"><span class="stepno" aria-hidden="true">A</span>链路检查：一根线、一个头、一台设备，谁是瓶颈</h2>
+  <p class="hint">按说明书或包装上写的参数填。结果取整条链路里最弱的一环，并告诉你是哪一环、依据哪条规则（规则见下方 C）。不知道的参数先按最保守的选。</p>
+  <div class="steps">
+    <form class="step" id="p-form" aria-labelledby="p-h" onsubmit="return false">
+      <h3 id="p-h"><span class="big" aria-hidden="true">1</span>有线充电</h3>
+      <label>充电器最大功率（W） <input id="p-ch" type="number" min="5" max="240" value="65"></label>
+      <label class="chk"><input id="p-chEPR" type="checkbox"> 充电器支持 PD 3.1 EPR（140W 以上）</label>
+      <label>线 <select id="p-cable"><option value="c3a">USB-C 普通 3A 线（≤60W）</option><option value="c5a" selected>USB-C 5A 线，带 eMarker（≤100W）</option><option value="c240">USB-C 240W EPR 线</option></select></label>
+      <label>设备需要（W） <input id="p-dev" type="number" min="5" max="240" value="100"></label>
+      <label class="chk"><input id="p-devEPR" type="checkbox"> 设备支持 EPR</label>
+      <output id="p-out" class="result" aria-live="polite"></output>
+    </form>
+    <form class="step" id="d-form" aria-labelledby="d-h" onsubmit="return false">
+      <h3 id="d-h"><span class="big" aria-hidden="true">2</span>数据传输</h3>
+      <label>电脑端口速率 <select id="d-host"></select></label>
+      <label>线 <select id="d-cable"></select></label>
+      <label>对端设备（硬盘盒、扩展坞） <select id="d-peer"></select></label>
+      <output id="d-out" class="result" aria-live="polite"></output>
+    </form>
+    <form class="step" id="v-form" aria-labelledby="v-h" onsubmit="return false">
+      <h3 id="v-h"><span class="big" aria-hidden="true">3</span>接显示器</h3>
+      <label>连接方式 <select id="v-path"><option value="hdmi">HDMI 线</option><option value="usbc">USB-C 直连（DP Alt Mode / 雷电）</option></select></label>
+      <label>想要的模式 <select id="v-mode"></select></label>
+      <label class="v-hdmi">HDMI 线等级 <select id="v-hcable"></select></label>
+      <label class="v-usbc chk"><input id="v-alt" type="checkbox" checked> 电脑这个 C 口标了视频输出（DP 图标或闪电图标）</label>
+      <label class="v-usbc">USB-C 线 <select id="v-ccable"></select></label>
+      <output id="v-out" class="result" aria-live="polite"></output>
+    </form>
+    <form class="step" id="w-form" aria-labelledby="w-h" onsubmit="return false">
+      <h3 id="w-h"><span class="big" aria-hidden="true">4</span>无线充电</h3>
+      <label>手机支持 <select id="w-phone"></select></label>
+      <label>充电板 <select id="w-pad"></select></label>
+      <output id="w-out" class="result" aria-live="polite"></output>
+    </form>
+  </div>
+
+  <h2 id="edid-h"><span class="stepno" aria-hidden="true">B</span>显示器 EDID 解码</h2>
+  <p class="hint">EDID 是显示器告诉电脑「我是谁、首选什么分辨率」的 128 字节。Windows 可用 Monitor Asset Manager 之类工具导出，Linux 用 <code>cat /sys/class/drm/*/edid | xxd</code> 或 <code>edid-decode</code>。把十六进制粘进来，只在本机解析，不上传。</p>
+  <div class="edid">
+    <label for="e-in" class="sr">EDID 十六进制</label>
+    <textarea id="e-in" rows="8" spellcheck="false" placeholder="00 ff ff ff ff ff ff 00 …"></textarea>
+    <div class="btns"><button type="button" id="e-go" class="b-main">解码</button><button type="button" id="e-demo">载入示例（linuxhw/EDID 里的一台 27 寸 4K）</button></div>
+    <div id="e-out" class="result" aria-live="polite"></div>
+  </div>
+
+  <h2 id="rules-h"><span class="stepno" aria-hidden="true">C</span>规则库</h2>
+  <p class="hint">检查器只用这些规则，每条都能点到来源原文。检查结果里由规则再推算出来的数字（比如 TMDS 数据率）标「推断」。</p>
+  <label class="search">筛选 <input id="r-q" type="search" placeholder="例：EPR、HDMI、Qi"></label>
+  <div class="scroll"><table id="rules"><thead><tr><th>编号</th><th>规则</th><th>来源</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 id="mine-h"><span class="stepno" aria-hidden="true">D</span>我的配件清单</h2>
+  <p class="hint">把手头的充电器、线、扩展坞的参数记下来，下次买东西前对一下。只存本机浏览器。参数从哪来要写清楚：说明书、包装、商品页、自己实测，可信度不一样。</p>
+  <form id="m-form" class="mine" onsubmit="return false">
+    <label>名称 <input id="m-name" maxlength="40" placeholder="例：桌上那个 65W 氮化镓"></label>
+    <label>类型 <select id="m-type"><option>充电器</option><option>线</option><option>扩展坞 / 转接头</option><option>设备</option><option>显示器</option><option>无线充电板</option></select></label>
+    <label>关键参数 <input id="m-spec" maxlength="80" placeholder="例：PD 65W，无 EPR"></label>
+    <label>参数来源 <select id="m-src"><option>说明书</option><option>包装</option><option>商品页</option><option>自己实测</option><option>不确定</option></select></label>
+    <button type="button" id="m-add" class="b-main">记下来</button>
+  </form>
+  <p id="m-msg" class="tiny" role="status"></p>
+  <div class="scroll"><table id="mine"><thead><tr><th>名称</th><th>类型</th><th>关键参数</th><th>来源</th><th><span class="sr">操作</span></th></tr></thead><tbody></tbody></table></div>
+  <div class="btns"><button type="button" id="m-json">导出 JSON</button><button type="button" id="m-clear" class="b-danger">清空清单</button></div>
+</section>
+
+<section class="gallery" aria-label="插图">
+  <figure><img data-img="hero" alt="插图：黑白线稿的装配说明，笔记本、充电器和线分步骤连接（AI 生成）" width="960" height="540"><figcaption>插图 A　线稿说明书（<span class="ai">AI 生成</span>；图里的勾和叉是装饰，不对应任何检查结果）</figcaption></figure>
+  <figure><img data-img="exploded" alt="插图：充电器和线的爆炸图线稿（AI 生成）" width="960" height="720"><figcaption>插图 B　爆炸图（<span class="ai">AI 生成</span>；插头画成了圆脚，不代表国内插头规格）</figcaption></figure>
+  <figure><img data-img="desk" alt="插图：桌面上的电脑、显示器和配件线稿（AI 生成）" width="960" height="720"><figcaption>插图 C　桌面连接（<span class="ai">AI 生成</span>）</figcaption></figure>
+</section>
+<article class="doc">
+<blockquote>
+<p>来源对话：Grok「资产50｜数码配件兼容性数据库与选购指南」。这个对话在 Grok 里只剩最后一条很短的回复（大意是「Word 文档已生成」），用户最初的需求和那份 Word 文档都看不到了。本站只按标题来做，不猜原需求的细节，也不收录任何具体商品的型号、价格或销量。规则来自公开规格资料（Wikipedia 的 USB-C、USB4、HDMI、Qi、Thunderbolt 条目，抓取于 2026-12-17 上海时间，存档在 samples/src-*.md），每条规则都附来源；从规格推出来的结论标「推断」。</p>
+</blockquote>
+<h2 id="s01" data-n="01">方案</h2>
+<h3>专家 4 问</h3>
+<ol>
+<li><strong>「兼容性数据库」到底存什么？</strong> 存「型号 × 型号」的兼容表需要大量真实测试数据，本站没有，也不编。能可靠存下来的是规则：线的功率上限、速率档、HDMI 线等级、无线充功率档。有了规则，任何型号只要知道参数就能算。</li>
+<li><strong>用户最常踩的坑是哪几个？</strong> 一是 USB-C 外形一样但能力不同（60W / 100W / 240W，480 Mbit/s 到 80 Gbit/s，能不能出视频）；二是超过 100W 必须充电器、线、设备三方都支持 EPR；三是 HDMI 线等级不够跑 4K60；四是 Qi2 手机放在普通 Qi 板上没有磁吸对位。检查器正好覆盖这四类。</li>
+<li><strong>参数从哪来？</strong> 说明书、包装、商品页、自己实测，可信度依次不同。「我的配件清单」要求写明来源。显示器能力可以直接读 EDID，比商品页可靠。</li>
+<li><strong>怎么证明规则没写错？</strong> 每条规则链接原文；t1 用 31 条断言覆盖每条规则的边界情况；EDID 解码器用 linuxhw/EDID 库里一台真实显示器的数据验证（解出 DELL U2718Q、3840 × 2160 @ 60Hz、校验和正确）。</li>
+</ol>
+<h3>重写后的需求（①–⑤）</h3>
+<p>① <strong>用户和触发点</strong>：买充电器、线、扩展坞、显示器之前，或者「插上了但充得慢 / 传得慢 / 不出画面」的时候。（推断）</p>
+<p>② <strong>MVP</strong>：本站。A 链路检查：有线充电、数据传输、接显示器、无线充电 4 张卡，填参数得到上限和瓶颈，并链接到依据的规则；B EDID 解码：粘贴十六进制，读出厂商、型号名、首选分辨率和刷新率、尺寸、接口，序列号打码；C 规则库 13 条，每条带来源，可筛选；D 我的配件清单：本机保存，写明参数来源，可导出 JSON。</p>
+<p>③ <strong>定价阶梯（建议值）</strong>：网页免费；¥9.9 打印版「买线 / 买充电器前的 10 个问题」；¥49 帮你看一张桌面配件清单（你提供参数，按规则逐条核对）。都是建议值，未验证。</p>
+<p>④ <strong>7 天验证</strong>：D1 把自己桌上的配件全部录进清单；D2–D3 找 5 位朋友各报一个「充得慢 / 不出画面」的问题，用检查器判断；D4 对照实际情况记录判断对了几个；D5 补规则；D6 在 1 个数码社区发「用这页判断你的线能不能跑 4K60」；D7 看有多少人导出清单。阈值（建议值）：5 个真实问题里判断对 ≥ 4 个再继续扩规则。</p>
+<p>⑤ <strong>标题、展示结构、风险</strong>：标题「数码配件兼容性检查」；首屏先说明原始需求丢失，然后直接是 4 张检查卡；最大风险是规则只给「上限」，实际表现还受充电器电压档、线材质量、固件影响，所以每个结果都写「上限估算」。</p>
+<h2 id="s02" data-n="02">年薪四档的 AI 思维（推断）</h2>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>怎么用 AI 做这件事</th>
+<th>评估闭环</th>
+<th>对抗检查</th>
+<th>目标函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30–80w</td>
+<td>让 AI 写一篇「数码配件兼容性指南」Word 文档</td>
+<td>读着通顺</td>
+<td>无</td>
+<td>字数</td>
+</tr>
+<tr>
+<td>100–300w</td>
+<td>让 AI 列规则，自己对照规格书改</td>
+<td>每条规则能找到原文</td>
+<td>问「这个数字出自哪一版规范」</td>
+<td>规则准确率</td>
+</tr>
+<tr>
+<td>500w–千万</td>
+<td>规则写成可执行代码 + 单元测试；用公开数据集（EDID、usb.ids）校准</td>
+<td>用户报的真实问题能否被正确判断，误判逐条回流</td>
+<td>找边界：100W 以上、USB 2.0 C-C 线、4K120</td>
+<td>真实问题判断准确率</td>
+</tr>
+<tr>
+<td>上亿</td>
+<td>把规则 + 实测数据（PD 测试仪记录、EDID）做成开放数据库，厂商和用户都能提交</td>
+<td>提交数据要有测量证据，自动校验</td>
+<td>虚标参数、伪造 eMarker、假冒认证线都是攻击面</td>
+<td>数据覆盖面 × 可信度</td>
+</tr>
+</tbody>
+</table>
+<p>全部是推断。</p>
+<h2 id="s03" data-n="03">GitHub 仓库调研</h2>
+<p>查询时间 2026-12-17（上海时间），每个仓库都读了默认分支最新提交和许可证文件，GitHub 调用包在 flock /tmp/sidebiz-github.lock 内串行。★ 为查询时的数字。评分：适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10，为编者判断。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>仓库</th>
+<th>★</th>
+<th>许可</th>
+<th>最新提交</th>
+<th>适配</th>
+<th>协同</th>
+<th>追踪</th>
+<th>维护</th>
+<th>总分</th>
+<th>状态</th>
+<th>可借机制</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/linuxhw/EDID">linuxhw/EDID</a></td>
+<td>524</td>
+<td>CC-BY-4.0</td>
+<td>9c0c1bf 2026-01-08</td>
+<td>34</td>
+<td>24</td>
+<td>14</td>
+<td>8</td>
+<td><strong>80</strong></td>
+<td>实测通过</td>
+<td>按真实设备存原始 EDID，任何人可重新解码</td>
+<td>t3：取 1 台 Dell 显示器的 EDID，用本站解码器解出型号和首选模式</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/vcrhonek/hwdata">vcrhonek/hwdata</a></td>
+<td>121</td>
+<td>GPL-2.0（读 COPYING 原文）</td>
+<td>bd71208 2026-12-04</td>
+<td>30</td>
+<td>26</td>
+<td>14</td>
+<td>8</td>
+<td><strong>78</strong></td>
+<td>实测通过</td>
+<td>usb.ids / pnp.ids 等硬件 ID 表</td>
+<td>t3：3,427 个 USB 厂商、20,540 个设备、2,557 个显示器厂商代码</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/alvarop/usb_c_cable_tester">alvarop/usb_c_cable_tester</a></td>
+<td>810</td>
+<td>无 LICENSE 文件（默认保留所有权利）</td>
+<td>8575dd5 2026-07-28</td>
+<td>34</td>
+<td>20</td>
+<td>12</td>
+<td>4</td>
+<td><strong>70</strong></td>
+<td>实测受限</td>
+<td>USB-C 线逐芯通断测试板</td>
+<td>需要实体硬件；无 LICENSE 文件</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/linuxhw/hw-probe">linuxhw/hw-probe</a></td>
+<td>936</td>
+<td>LGPL-2.1-or-later 或 BSD-4-Clause（双许可）</td>
+<td>cb7902a 2026-08-14</td>
+<td>26</td>
+<td>22</td>
+<td>12</td>
+<td>8</td>
+<td><strong>68</strong></td>
+<td>源码或文档可见</td>
+<td>采集整机硬件信息上传到公开库</td>
+<td>采集涉及设备信息，需用户自己决定</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/wagiminator/CH32X035-USB-PD-Tester">wagiminator/CH32X035-USB-PD-Tester</a></td>
+<td>193</td>
+<td>CC BY-SA 3.0（读 LICENSE 原文）</td>
+<td>b3487fa 2026-10-28</td>
+<td>30</td>
+<td>18</td>
+<td>12</td>
+<td>6</td>
+<td><strong>66</strong></td>
+<td>源码或文档可见</td>
+<td>USB PD 诱骗 / 测试器，读充电器电压档</td>
+<td>实测充电器 PDO 的低成本方案</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/gregdavill/PD-sniffer">gregdavill/PD-sniffer</a></td>
+<td>207</td>
+<td>CC-BY-4.0</td>
+<td>71b8fdc 2025-06-01</td>
+<td>28</td>
+<td>18</td>
+<td>12</td>
+<td>6</td>
+<td><strong>64</strong></td>
+<td>源码或文档可见</td>
+<td>抓 USB PD 协商报文</td>
+<td>可得到「原始协商记录」</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/dojoe/Twonkie">dojoe/Twonkie</a></td>
+<td>417</td>
+<td>无 LICENSE 文件（默认保留所有权利）</td>
+<td>64a9e85 2025-09-19</td>
+<td>28</td>
+<td>18</td>
+<td>12</td>
+<td>4</td>
+<td><strong>62</strong></td>
+<td>源码或文档可见</td>
+<td>开源 USB PD 抓包器</td>
+<td>无 LICENSE 文件</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/manuelbl/zy12pdn-oss">manuelbl/zy12pdn-oss</a></td>
+<td>258</td>
+<td>MIT</td>
+<td>1fb1720 2025-02-13</td>
+<td>24</td>
+<td>18</td>
+<td>12</td>
+<td>8</td>
+<td><strong>62</strong></td>
+<td>源码或文档可见</td>
+<td>PD 诱骗板开源固件</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/gregkh/usbutils">gregkh/usbutils</a></td>
+<td>469</td>
+<td>LICENSES/ 目录多许可（未逐个核验）</td>
+<td>06df383 2026-11-03</td>
+<td>22</td>
+<td>20</td>
+<td>12</td>
+<td>8</td>
+<td><strong>62</strong></td>
+<td>源码或文档可见</td>
+<td>lsusb：读设备描述符和速率</td>
+<td>用户自查「实际跑在多少速率」</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/petl/USB-C-cable-tester-C2C-caberQU">petl/USB-C-cable-tester-C2C-caberQU</a></td>
+<td>217</td>
+<td>无 LICENSE 文件（默认保留所有权利）</td>
+<td>f806b02 2023-01-14</td>
+<td>30</td>
+<td>16</td>
+<td>10</td>
+<td>3</td>
+<td><strong>59</strong></td>
+<td>源码或文档可见</td>
+<td>C-C 线测试板</td>
+<td>最近提交 2023-01；无 LICENSE 文件</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/fwupd/fwupd">fwupd/fwupd</a></td>
+<td>4,268</td>
+<td>LGPL-2.1</td>
+<td>c1774c6 2026-12-16</td>
+<td>16</td>
+<td>20</td>
+<td>14</td>
+<td>9</td>
+<td><strong>59</strong></td>
+<td>源码或文档可见</td>
+<td>Linux 固件更新（含扩展坞、雷电控制器）</td>
+<td>固件版本影响兼容性</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/ReclaimerLabs/USB-C-Explorer">ReclaimerLabs/USB-C-Explorer</a></td>
+<td>147</td>
+<td>MIT</td>
+<td>1e312f1 2020-11-13</td>
+<td>24</td>
+<td>16</td>
+<td>10</td>
+<td>5</td>
+<td><strong>55</strong></td>
+<td>源码或文档可见</td>
+<td>USB-C 开发板，读 CC 与 PD</td>
+<td>最近提交 2020-11</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/libusb/libusb">libusb/libusb</a></td>
+<td>6,225</td>
+<td>LGPL-2.1</td>
+<td>7c8b8a7 2026-12-16</td>
+<td>14</td>
+<td>20</td>
+<td>12</td>
+<td>9</td>
+<td><strong>55</strong></td>
+<td>源码或文档可见</td>
+<td>跨平台 USB 访问库</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/smaroukis/usb-sleuth">smaroukis/usb-sleuth</a></td>
+<td>62</td>
+<td>仓库 LICENSE + STM32Cube 部分各自条款</td>
+<td>6ecdcfd 2024-04-27</td>
+<td>22</td>
+<td>16</td>
+<td>10</td>
+<td>4</td>
+<td><strong>52</strong></td>
+<td>源码或文档可见</td>
+<td>USB-C 线识别小工具</td>
+<td>最近提交 2024-04</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/hathach/tinyusb">hathach/tinyusb</a></td>
+<td>7,342</td>
+<td>MIT</td>
+<td>a347c62 2026-12-16</td>
+<td>12</td>
+<td>18</td>
+<td>12</td>
+<td>10</td>
+<td><strong>52</strong></td>
+<td>源码或文档可见</td>
+<td>嵌入式 USB 协议栈</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/Ralim/IronOS">Ralim/IronOS</a></td>
+<td>8,489</td>
+<td>GPL-3.0</td>
+<td>4ae42be 2026-12-13</td>
+<td>12</td>
+<td>16</td>
+<td>10</td>
+<td>8</td>
+<td><strong>46</strong></td>
+<td>源码或文档可见</td>
+<td>烙铁固件里的 PD 协商实现</td>
+<td>看 PD 协商代码的实际例子</td>
+</tr>
+</tbody>
+</table>
+<p>每仓一张中文 SVG：<a href="media/repos/01.svg">01</a>、<a href="media/repos/02.svg">02</a>、<a href="media/repos/03.svg">03</a>、<a href="media/repos/04.svg">04</a>、<a href="media/repos/05.svg">05</a>、<a href="media/repos/06.svg">06</a>、<a href="media/repos/07.svg">07</a>、<a href="media/repos/08.svg">08</a>、<a href="media/repos/09.svg">09</a>、<a href="media/repos/10.svg">10</a>、<a href="media/repos/11.svg">11</a>、<a href="media/repos/12.svg">12</a>、<a href="media/repos/13.svg">13</a>、<a href="media/repos/14.svg">14</a>、<a href="media/repos/15.svg">15</a>、<a href="media/repos/16.svg">16</a></p>
+<p><figure class="fig"><img alt="三分支图：正常、超时、人工退回" src="media/branches.svg" width="680" height="470" loading="lazy"><figcaption>一次兼容性判断的三条分支（SVG 示意图）</figcaption></figure></p>
+<details class="rcards"><summary>展开 16 张仓库评分卡（SVG）</summary><div class="rgrid"><figure><img src="media/repos/01.svg" alt="linuxhw/EDID 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/02.svg" alt="vcrhonek/hwdata 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/03.svg" alt="alvarop/usb_c_cable_tester 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/04.svg" alt="linuxhw/hw-probe 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/05.svg" alt="wagiminator/CH32X035-USB-PD-Tester 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/06.svg" alt="gregdavill/PD-sniffer 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/07.svg" alt="dojoe/Twonkie 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/08.svg" alt="manuelbl/zy12pdn-oss 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/09.svg" alt="gregkh/usbutils 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/10.svg" alt="petl/USB-C-cable-tester-C2C-caberQU 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/11.svg" alt="fwupd/fwupd 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/12.svg" alt="ReclaimerLabs/USB-C-Explorer 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/13.svg" alt="libusb/libusb 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/14.svg" alt="smaroukis/usb-sleuth 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/15.svg" alt="hathach/tinyusb 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/16.svg" alt="Ralim/IronOS 评分卡" width="560" height="260" loading="lazy"></figure></div></details><h3>Top 3 实测</h3>
+<ol>
+<li><strong>linuxhw/EDID — 实测通过</strong>。仓库太大不整体克隆：用 GitHub 接口（flock 锁内）列目录 Digital/Dell/DELA0EC，取第一个文件，再跑 node trials/t3_edid.mjs。解出：厂商 DEL（pnp.ids 查得 Dell Inc.）、型号名 DELL U2718Q、2018 年第 41 周生产、EDID 1.4、DisplayPort 接口 10 bit、61 × 35 cm（约 27.7 英寸）、首选 3840 × 2160 @ 60Hz（像素时钟 533.25 MHz）、校验和正确。示例里的序列号已改写为 0 并重算校验和。</li>
+<li><strong>vcrhonek/hwdata — 实测通过</strong>。命令：git clone --depth 1 https://github.com/vcrhonek/hwdata.git trials/hwdata &amp;&amp; cd trials &amp;&amp; python3 t3_hwdata.py。提交 bd71208，usb.ids 版本 2026.11.25：3427 个厂商、20540 个设备条目；pnp.ids 2557 个代码。查表：05ac → Apple, Inc.，0bda → Realtek Semiconductor Corp.，2109 → VIA Labs, Inc.；DEL → Dell Inc.，SAM → Samsung Electric Company，GSM → LG Electronics。</li>
+<li><strong>alvarop/usb_c_cable_tester — 实测受限</strong>。原因：这是一块实体测试板的硬件设计，要做出电路板才能测线，这台机器没有硬件。可复制命令：git clone --depth 1 https://github.com/alvarop/usb_c_cable_tester.git &amp;&amp; ls usb_c_cable_tester；按仓库 README 用 KiCad 打开硬件设计、打样并焊接后使用。仓库没有 LICENSE 文件，默认保留所有权利，只借「逐芯测通断」的思路，不复制设计。</li>
+</ol>
+<h3>最值得移植的机制</h3>
+<p><strong>linuxhw/EDID 的「按真实设备存原始数据」</strong>：它不存「这台显示器支持什么」的二手描述，而是存每台设备上报的原始 EDID，谁都能重新解码核对。配件兼容性数据库也应该这样：存 PD 测试仪抓到的原始协商记录（充电器提供哪些电压档、线的 eMarker 报了多少电流），而不是商品页写的数字。本站的 EDID 解码器是第一步。</p>
+<p>其次是 <strong>hwdata 的 ID 表</strong>：usb.ids 有 3,427 个厂商、20,540 个设备条目，pnp.ids 有 2,557 个显示器厂商代码。解码 EDID 时用它把「DEL」翻成「Dell Inc.」。它是 GPL-2.0，本站没有把数据打包进网页，只在 t3 里本地读取；网页里只认少量代码。</p>
+<h2 id="s04" data-n="04">第一性原理 7 问</h2>
+<ol>
+<li><strong>「兼容」的本质是什么？</strong> 两端能力的交集，再被中间的线卡一次。</li>
+<li><strong>为什么同一个接口能力不同？</strong> 接口只是外形，协议、功率、速率是分开协商的。</li>
+<li><strong>最常见的瓶颈在哪？</strong> 线。它最便宜、最容易混用、外观最难区分。</li>
+<li><strong>用户能直接拿到的可靠参数有哪些？</strong> 线和充电器外壳上的印字、说明书、显示器 EDID、系统里的设备信息。</li>
+<li><strong>哪些参数不能信？</strong> 商品标题里的「快充」「4K」这种不带数字和规范版本的词。</li>
+<li><strong>规则会过时吗？</strong> 会。USB PD、Qi、HDMI 都在更新，规则要带版本和来源日期。</li>
+<li><strong>最小可用的东西是什么？</strong> 一个能说出「瓶颈在哪一环、为什么」的检查器，比一份长文档更能直接用。</li>
+</ol>
+<p><strong>结论行动</strong>：先把自己桌上的配件录进清单，用检查器找出每条链路的瓶颈；买新线时只认外壳或包装上的功率和速率印字；接显示器先读 EDID 再买线。规则库每季度对照规范更新一次。</p>
+<h2 id="s05" data-n="05">网站与工具</h2>
+<ul>
+<li>交互工具：本页「检查器」（A 链路检查 / B EDID 解码 / C 规则库 / D 我的配件清单），代码在 lib/compat-core.js 和 app.js，零依赖，清单存 localStorage。</li>
+<li>规则来源：samples/src-*.md 是 6 个 Wikipedia 条目的抓取存档（每站间隔 ≥ 3 秒）。</li>
+<li>EDID 示例：data/edid-demo.txt，来自 linuxhw/EDID（CC-BY-4.0），序列号已改写为 0 并重算校验和。</li>
+<li>插图：3 张由图像生成工具生成，页面上都标了「AI 生成」，并说明了图里不准确的地方。</li>
+<li>视觉风格：「装配说明书·黑白线稿」，纯白底、黑线、浅灰面板、绿勾红叉、超大步骤编号、圆角，已登记在 STYLES_CLAIMED.md。</li>
+</ul>
+<h2 id="s06" data-n="06">100 倍放大（只分析，不改代码）</h2>
+<table>
+<thead>
+<tr>
+<th>放大的东西</th>
+<th>1× 现在</th>
+<th>100× 时会出什么问题</th>
+<th>该怎么准备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则数</td>
+<td>13</td>
+<td>上千条规则互相冲突、版本混杂</td>
+<td>规则带规范版本和生效日期，冲突时取新版本并标出</td>
+</tr>
+<tr>
+<td>设备数据</td>
+<td>用户自己填</td>
+<td>想要「选型号自动填参数」</td>
+<td>只收带测量证据的数据（PD 记录、EDID），参考 linuxhw 的做法</td>
+</tr>
+<tr>
+<td>用户提交</td>
+<td>无</td>
+<td>虚标、广告、刷数据</td>
+<td>提交必须带原始记录，自动校验（EDID 校验和、PD 报文格式）</td>
+</tr>
+<tr>
+<td>场景</td>
+<td>4 类</td>
+<td>音频、存储、车载、游戏机</td>
+<td>每类先写规则再做 UI</td>
+</tr>
+<tr>
+<td>语言</td>
+<td>中文</td>
+<td>海外用户</td>
+<td>规则和界面文案分离</td>
+</tr>
+<tr>
+<td>维护</td>
+<td>一个人</td>
+<td>规范更新跟不上</td>
+<td>订阅 USB-IF、HDMI、WPC 的发布，季度复核</td>
+</tr>
+<tr>
+<td>法务</td>
+<td>引用公开条目</td>
+<td>引用厂商数据</td>
+<td>只链接、不搬运；数据集按原许可署名</td>
+</tr>
+<tr>
+<td>商业化</td>
+<td>无</td>
+<td>导购返佣冲击中立</td>
+<td>检查结果不放商品链接</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s07" data-n="07">20 项风险（对照 HMI 主线）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>风险</th>
+<th>对 HMI 主线的影响</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>原始需求丢失，方向可能偏离用户本意</td>
+<td>白做</td>
+<td>页面首屏说明；请你确认方向</td>
+</tr>
+<tr>
+<td>2</td>
+<td>规则写错误导购买</td>
+<td>信誉</td>
+<td>每条带来源，t1 覆盖边界</td>
+</tr>
+<tr>
+<td>3</td>
+<td>规则过时</td>
+<td>信誉</td>
+<td>标抓取日期，季度复核</td>
+</tr>
+<tr>
+<td>4</td>
+<td>结果被当成保证</td>
+<td>责任</td>
+<td>写「上限估算」</td>
+</tr>
+<tr>
+<td>5</td>
+<td>引用 GPL 数据进网页</td>
+<td>许可冲突</td>
+<td>hwdata 只在测试里本地读，不打包</td>
+</tr>
+<tr>
+<td>6</td>
+<td>EDID 含设备序列号</td>
+<td>隐私</td>
+<td>解码结果打码，示例已改写</td>
+</tr>
+<tr>
+<td>7</td>
+<td>用户清单里写了联系方式</td>
+<td>隐私</td>
+<td>输入拦截</td>
+</tr>
+<tr>
+<td>8</td>
+<td>时间投入挤占作品集</td>
+<td>主线偏航</td>
+<td>限定在 7 天验证内</td>
+</tr>
+<tr>
+<td>9</td>
+<td>和 HMI 无关</td>
+<td>资产价值低</td>
+<td>车机也有 USB-C 供电、无线充、屏幕 EDID，这些规则可复用（推断）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>插图有错误细节</td>
+<td>专业度</td>
+<td>图注写明错在哪</td>
+</tr>
+<tr>
+<td>11</td>
+<td>只覆盖 USB-C / HDMI</td>
+<td>不完整</td>
+<td>页面写清范围</td>
+</tr>
+<tr>
+<td>12</td>
+<td>没有真实测量数据</td>
+<td>说服力弱</td>
+<td>下一步借 PD 测试仪开源项目</td>
+</tr>
+<tr>
+<td>13</td>
+<td>用户不知道自己设备参数</td>
+<td>用不起来</td>
+<td>提示看外壳印字和说明书</td>
+</tr>
+<tr>
+<td>14</td>
+<td>移动端表单难用</td>
+<td>流失</td>
+<td>390px 已测，单列</td>
+</tr>
+<tr>
+<td>15</td>
+<td>被当成导购站</td>
+<td>中立性</td>
+<td>不放商品链接</td>
+</tr>
+<tr>
+<td>16</td>
+<td>维基百科条目被改动</td>
+<td>来源不稳</td>
+<td>本地存档 samples/src-*.md</td>
+</tr>
+<tr>
+<td>17</td>
+<td>4K120 等新模式判断过粗</td>
+<td>误判</td>
+<td>只给「需要 FRL + UHS 线 + 两端 HDMI 2.1」的条件</td>
+</tr>
+<tr>
+<td>18</td>
+<td>规则引擎复杂后难维护</td>
+<td>技术债</td>
+<td>纯函数 + 单元测试</td>
+</tr>
+<tr>
+<td>19</td>
+<td>和车载规范混淆</td>
+<td>专业度</td>
+<td>车规（如车载 USB 供电）另行研究，不套用</td>
+</tr>
+<tr>
+<td>20</td>
+<td>方向被误认为「做电商」</td>
+<td>求职形象</td>
+<td>作品集里只讲「规则可视化 + 瓶颈解释」的交互设计</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s08" data-n="08">心智模型</h2>
+<ol>
+<li><strong>木桶效应</strong>：链路速度由最短的板决定，检查器就是找最短板。</li>
+<li><strong>接口 ≠ 能力</strong>：外形一致不代表协议一致。</li>
+<li><strong>协商</strong>：功率和速率是两端谈出来的，不是单方决定。</li>
+<li><strong>最小公倍 / 交集</strong>：兼容 = 能力的交集。</li>
+<li><strong>一手数据优先</strong>：EDID、外壳印字优于商品页。</li>
+<li><strong>可证伪</strong>：每条规则都写清什么情况下不成立。</li>
+<li><strong>规范版本</strong>：同一个名字不同版本能力不同。</li>
+<li><strong>默认保守</strong>：不确定时按最低档算。</li>
+<li><strong>信号与噪声</strong>：「快充」「高清」是噪声，W 和 Gbit/s 是信号。</li>
+<li><strong>故障树</strong>：不出画面 → 端口？线？显示器？逐层排除。</li>
+<li><strong>奥卡姆剃刀</strong>：先怀疑最便宜的那根线。</li>
+<li><strong>数据血缘</strong>：每个数字回到来源。</li>
+<li><strong>长尾</strong>：常见场景 4 个覆盖大多数问题，长尾留给清单记录（推断）。</li>
+<li><strong>边际价值</strong>：多一条规则的价值取决于它覆盖的真实问题数。</li>
+<li><strong>用户心智模型 vs 系统模型</strong>：用户以为「C 口都一样」，系统实际分层。</li>
+<li><strong>渐进披露</strong>：先给结论（✓ / ✗ + 数字），再给原因和规则。</li>
+<li><strong>反馈回路</strong>：真实问题回流修规则。</li>
+<li><strong>可逆性</strong>：清单只存本机，随时清空。</li>
+<li><strong>约束即设计</strong>：不收录商品数据这一约束，逼出「规则引擎」这个更耐用的形态。</li>
+<li><strong>开放数据飞轮</strong>：linuxhw 式的原始数据库越大越有用。</li>
+</ol>
+<p>额外模型：<strong>告警分级与解释性</strong>——结果先给 ✓ / ✗，再说瓶颈和依据。这和座舱里「告警图标 + 一句原因 + 可展开详情」是同一种信息层级（推断），可以写进 HMI 作品集。</p>
+<h2 id="s09" data-n="09">5 轮去 AI 味</h2>
+<p>每轮修的都是做的过程中实际发现的问题，详见 <a href="iterations/ROUND_LOG.md">iterations/ROUND_LOG.md</a>。</p>
+<ul>
+<li>R1：EDID 解码器把文件头里的日期和网址数字当成了字节，真实 EDID 被判成「开头不是 EDID 头」</li>
+<li>R2：规则 R13（USB 2.0 C-C 线不能出视频）原先标「推断」，挂的来源是 USB hardware 条目，里面并没有这句话</li>
+<li>R3：EDID 示例里带着那台显示器的序列号描述符，原样放进网页等于公开一个设备序列号</li>
+<li>R4：AI 生成的插图有误导细节：主图步骤 2 下有绿勾、步骤 3 下有红叉，看起来像检查结果；爆炸图把插头画成圆脚</li>
+<li>R5：手机上整页横向溢出到 435px；接显示器的结果里同一句「按 8 bit 色深推算约 17.82 Gbit/s」出现两次；规则库「编号」两个字被挤成竖排</li>
+</ul>
+<h2 id="verify" data-n="10">验证</h2>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t1 核心单元 + 页面端到端（本地 Chromium）</td>
+<td>31/31</td>
+<td>trials/t1_result.json</td>
+</tr>
+<tr>
+<td>t3 Top 3 实测</td>
+<td>EDID 实测通过 / hwdata 实测通过 / usb_c_cable_tester 实测受限</td>
+<td>trials/t3_edid_result.json、trials/t3_hwdata_result.json</td>
+</tr>
+<tr>
+<td>t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0</td>
+<td>通过</td>
+<td>trials/t5_result.json</td>
+</tr>
+</tbody>
+</table>
+<h2>需要你本人确认</h2>
+<ul>
+<li>对话 18 的原始需求已丢失，本站按标题做的方向（规则库 + 检查器，不收录商品数据）是否符合你的本意。</li>
+<li>如果你还留着那份 Word 文档，可以把内容发给总控，再对照补充。</li>
+<li>alvarop/usb_c_cable_tester 需要实体测试板，本站没有试跑；是否要做实物测量由你决定。</li>
+</ul>
+</article>
+</main>
+<footer class="foot"><p>代码 MIT 许可。规则来源见规则库；EDID 示例来自 linuxhw/EDID（CC-BY-4.0，序列号已改写）。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-18-accessory-compat-guide">GitHub</a></p></footer>
+<script src="assets/img-data.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+<script src="data/edid-demo.js"></script>
+<script src="lib/compat-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

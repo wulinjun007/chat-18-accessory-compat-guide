@@ -1,0 +1,15 @@
+{
+ "commit": "bd71208 2026-12-04T08:48:59+01:00",
+ "usbIdsVersion": "# Version: 2026.11.25",
+ "usbVendors": 3427,
+ "usbDevices": 20540,
+ "pnpIds": 2557,
+ "lookup": {
+  "usb:05ac": "Apple, Inc.",
+  "usb:0bda": "Realtek Semiconductor Corp.",
+  "usb:2109": "VIA Labs, Inc.",
+  "pnp:DEL": "Dell Inc.",
+  "pnp:SAM": "Samsung Electric Company",
+  "pnp:GSM": "LG Electronics"
+ }
+}

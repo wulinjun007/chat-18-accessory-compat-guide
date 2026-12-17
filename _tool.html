@@ -1,0 +1,64 @@
+<section id="tool" class="tool" aria-labelledby="tool-h">
+  <h2 id="tool-h"><span class="stepno" aria-hidden="true">A</span>链路检查：一根线、一个头、一台设备，谁是瓶颈</h2>
+  <p class="hint">按说明书或包装上写的参数填。结果取整条链路里最弱的一环，并告诉你是哪一环、依据哪条规则（规则见下方 C）。不知道的参数先按最保守的选。</p>
+  <div class="steps">
+    <form class="step" id="p-form" aria-labelledby="p-h" onsubmit="return false">
+      <h3 id="p-h"><span class="big" aria-hidden="true">1</span>有线充电</h3>
+      <label>充电器最大功率（W） <input id="p-ch" type="number" min="5" max="240" value="65"></label>
+      <label class="chk"><input id="p-chEPR" type="checkbox"> 充电器支持 PD 3.1 EPR（140W 以上）</label>
+      <label>线 <select id="p-cable"><option value="c3a">USB-C 普通 3A 线（≤60W）</option><option value="c5a" selected>USB-C 5A 线，带 eMarker（≤100W）</option><option value="c240">USB-C 240W EPR 线</option></select></label>
+      <label>设备需要（W） <input id="p-dev" type="number" min="5" max="240" value="100"></label>
+      <label class="chk"><input id="p-devEPR" type="checkbox"> 设备支持 EPR</label>
+      <output id="p-out" class="result" aria-live="polite"></output>
+    </form>
+    <form class="step" id="d-form" aria-labelledby="d-h" onsubmit="return false">
+      <h3 id="d-h"><span class="big" aria-hidden="true">2</span>数据传输</h3>
+      <label>电脑端口速率 <select id="d-host"></select></label>
+      <label>线 <select id="d-cable"></select></label>
+      <label>对端设备（硬盘盒、扩展坞） <select id="d-peer"></select></label>
+      <output id="d-out" class="result" aria-live="polite"></output>
+    </form>
+    <form class="step" id="v-form" aria-labelledby="v-h" onsubmit="return false">
+      <h3 id="v-h"><span class="big" aria-hidden="true">3</span>接显示器</h3>
+      <label>连接方式 <select id="v-path"><option value="hdmi">HDMI 线</option><option value="usbc">USB-C 直连（DP Alt Mode / 雷电）</option></select></label>
+      <label>想要的模式 <select id="v-mode"></select></label>
+      <label class="v-hdmi">HDMI 线等级 <select id="v-hcable"></select></label>
+      <label class="v-usbc chk"><input id="v-alt" type="checkbox" checked> 电脑这个 C 口标了视频输出（DP 图标或闪电图标）</label>
+      <label class="v-usbc">USB-C 线 <select id="v-ccable"></select></label>
+      <output id="v-out" class="result" aria-live="polite"></output>
+    </form>
+    <form class="step" id="w-form" aria-labelledby="w-h" onsubmit="return false">
+      <h3 id="w-h"><span class="big" aria-hidden="true">4</span>无线充电</h3>
+      <label>手机支持 <select id="w-phone"></select></label>
+      <label>充电板 <select id="w-pad"></select></label>
+      <output id="w-out" class="result" aria-live="polite"></output>
+    </form>
+  </div>
+
+  <h2 id="edid-h"><span class="stepno" aria-hidden="true">B</span>显示器 EDID 解码</h2>
+  <p class="hint">EDID 是显示器告诉电脑「我是谁、首选什么分辨率」的 128 字节。Windows 可用 Monitor Asset Manager 之类工具导出，Linux 用 <code>cat /sys/class/drm/*/edid | xxd</code> 或 <code>edid-decode</code>。把十六进制粘进来，只在本机解析，不上传。</p>
+  <div class="edid">
+    <label for="e-in" class="sr">EDID 十六进制</label>
+    <textarea id="e-in" rows="8" spellcheck="false" placeholder="00 ff ff ff ff ff ff 00 …"></textarea>
+    <div class="btns"><button type="button" id="e-go" class="b-main">解码</button><button type="button" id="e-demo">载入示例（linuxhw/EDID 里的一台 27 寸 4K）</button></div>
+    <div id="e-out" class="result" aria-live="polite"></div>
+  </div>
+
+  <h2 id="rules-h"><span class="stepno" aria-hidden="true">C</span>规则库</h2>
+  <p class="hint">检查器只用这些规则，每条都能点到来源原文。检查结果里由规则再推算出来的数字（比如 TMDS 数据率）标「推断」。</p>
+  <label class="search">筛选 <input id="r-q" type="search" placeholder="例：EPR、HDMI、Qi"></label>
+  <div class="scroll"><table id="rules"><thead><tr><th>编号</th><th>规则</th><th>来源</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 id="mine-h"><span class="stepno" aria-hidden="true">D</span>我的配件清单</h2>
+  <p class="hint">把手头的充电器、线、扩展坞的参数记下来，下次买东西前对一下。只存本机浏览器。参数从哪来要写清楚：说明书、包装、商品页、自己实测，可信度不一样。</p>
+  <form id="m-form" class="mine" onsubmit="return false">
+    <label>名称 <input id="m-name" maxlength="40" placeholder="例：桌上那个 65W 氮化镓"></label>
+    <label>类型 <select id="m-type"><option>充电器</option><option>线</option><option>扩展坞 / 转接头</option><option>设备</option><option>显示器</option><option>无线充电板</option></select></label>
+    <label>关键参数 <input id="m-spec" maxlength="80" placeholder="例：PD 65W，无 EPR"></label>
+    <label>参数来源 <select id="m-src"><option>说明书</option><option>包装</option><option>商品页</option><option>自己实测</option><option>不确定</option></select></label>
+    <button type="button" id="m-add" class="b-main">记下来</button>
+  </form>
+  <p id="m-msg" class="tiny" role="status"></p>
+  <div class="scroll"><table id="mine"><thead><tr><th>名称</th><th>类型</th><th>关键参数</th><th>来源</th><th><span class="sr">操作</span></th></tr></thead><tbody></tbody></table></div>
+  <div class="btns"><button type="button" id="m-json">导出 JSON</button><button type="button" id="m-clear" class="b-danger">清空清单</button></div>
+</section>

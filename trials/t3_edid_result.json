@@ -1,0 +1,35 @@
+{
+ "source": "https://github.com/linuxhw/EDID/blob/master/Digital/Dell/DELA0EC/009CCBA6C37D（CC-BY-4.0，取于 2026-12-17 上海时间；序列号已改写）",
+ "decoded": {
+  "ok": true,
+  "checksumOk": true,
+  "mfg": "DEL",
+  "product": "A0EC",
+  "year": 2018,
+  "week": 41,
+  "version": "1.4",
+  "digital": true,
+  "widthCm": 61,
+  "heightCm": 35,
+  "extensions": 1,
+  "bitDepth": 10,
+  "iface": "DisplayPort",
+  "diagInch": 27.7,
+  "preferred": {
+   "w": 3840,
+   "h": 2160,
+   "clockMHz": 533.25,
+   "hz": 60
+  },
+  "serial": "00****",
+  "name": "DELL U2718Q",
+  "range": {
+   "vMin": 49,
+   "vMax": 86,
+   "hMinK": 10,
+   "hMaxK": 137,
+   "maxClockMHz": 540
+  }
+ },
+ "vendorName": "Dell Inc."
+}
