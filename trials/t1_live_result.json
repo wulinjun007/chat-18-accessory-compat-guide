@@ -1,0 +1,168 @@
+{
+  "at": "2026-12-17T08:29:02.327Z",
+  "base": "https://wulinjun007.github.io/chat-18-accessory-compat-guide/",
+  "passed": 31,
+  "total": 31,
+  "results": [
+    {
+      "name": "13 条规则、编号唯一、每条都有来源网址",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "65W 充电器 + 3A 线 + 100W 设备 → 60W，瓶颈是线",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "140W 三方中线只有 5A（非 EPR）→ 卡在 100W，提示缺线",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "140W 三方都支持 EPR → 140W",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "设备不支持 EPR → 100W",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "20W 充电器 + 5A 线 + 18W 设备 → 18W，瓶颈设备",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "10G 口 + USB 2.0 线 → 0.48 Gbit/s，瓶颈线",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "40G 线 + 10G 硬盘盒 → 10G，瓶颈对端",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "4K60 用 High Speed HDMI 线 → 不行（17.82 > 10.2）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "4K60 用 Premium High Speed → 可以",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "4K120 非 Ultra High Speed → 不行；UHS → 可以但提示两端要 HDMI 2.1",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "USB-C 直连 + USB 2.0 线 → 不能传视频",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "USB-C 口不支持视频 → 不行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "Qi2 手机 + EPP 板 → 15W 且提示没有磁吸",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "不支持无线充 → 0W",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "EDID 示例：DEL / DELL U2718Q / 3840×2160@60 / 校验和正确",
+      "pass": true,
+      "info": {
+        "w": 3840,
+        "h": 2160,
+        "clockMHz": 533.25,
+        "hz": 60
+      }
+    },
+    {
+      "name": "EDID 序列号被打码",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "EDID 改一个字节后校验和报错",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "EDID 拒绝非 EDID 内容与日期网址干扰",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "首屏 4 个检查卡都有结果",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "换 3A 线后充电结果显示 60W",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "HDMI 换 Premium 后 4K60 显示可行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "切到 USB-C 后 HDMI 线选项隐藏",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "USB-C + USB 2.0 线显示不行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "EDID 示例解码出 DELL U2718Q 和 3840 × 2160",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "规则筛选 EPR 只剩相关条",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "点结果里的规则编号跳到规则行",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "配件清单保存 1 条，含联系方式的被拦",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "刷新后清单仍在",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "导出 JSON 含 1 条",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "页面脚本无错误",
+      "pass": true,
+      "info": []
+    }
+  ]
+}
